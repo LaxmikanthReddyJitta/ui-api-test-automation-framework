@@ -1,6 +1,6 @@
 ****👨🏻‍💻UI and API Test Automation Framework****
 
-🔁Automated UI and API tests with a CI pipeline that runs on every push and publishes a live Allure report.
+🔁 Automated UI and API tests with CI pipelines (GitHub Actions and Jenkins) that publish a live Allure report.
 
 **📊Live test report:** https://laxmikanthreddyjitta.github.io/ui-api-test-automation-framework/
 
@@ -8,19 +8,19 @@ Just want to see results? Open the live report, no setup needed.
 
 **🛠️Tech stack:**
 
-Language:	Java 17
+Language       :	Java 17
 
-UI automation:	Selenium WebDriver
+UI automation  :	Selenium WebDriver
 
-API automation:	Rest Assured
+API automation :	Rest Assured
 
-Test runner:	TestNG
+Test runner    :	TestNG
 
-Build tool:	Maven (Surefire plugin)
+Build tool     :	Maven (Surefire plugin)
 
-Reporting:	Allure Report
+Reporting      :	Allure Report
 
-CI/CD:	GitHub Actions, GitHub Pages
+CI/CD          :	GitHub Actions, GitHub Pages, Jenkins
 
 **☑️What is tested:**
 
@@ -45,15 +45,17 @@ Tests are grouped in the report by epic, feature and severity using Allure annot
 
 **🔗Project structure:**
 
-.github/workflows/tests.yml  :        CI pipeline (GitHub Actions)
+.github/workflows/tests.yml        : CI pipeline (GitHub Actions)
 
-src/test/java/com/ecommerce/qa/ui  :  UI tests (Selenium)
+src/test/java/com/ecommerce/qa/ui  : UI tests (Selenium)
 
 src/test/java/com/ecommerce/qa/api : API tests (Rest Assured)
 
 testng.xml                         : Test suite configuration
 
 pom.xml                            : Dependencies and plugin setup
+
+Jenkinsfile                        : Jenkins pipeline
 
 **How it works:**
 
@@ -64,6 +66,10 @@ pom.xml                            : Dependencies and plugin setup
 --> Maven's Surefire plugin runs testng.xml, which runs the UI and API tests.
 
 --> The Allure report is built and published to GitHub Pages, even if some tests fail.
+
+**Jenkins (local pipeline)**
+
+The 'Jenkinsfile' runs the same tests on a local Jenkins server. It checks GitHub for new commits, runs 'mvn clean test', and publishes the Allure report inside Jenkins.
 
 **🎯Challenges solved**
 
