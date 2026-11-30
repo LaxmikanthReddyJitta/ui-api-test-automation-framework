@@ -20,7 +20,7 @@ pipeline {
     post {
         always {
             junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
-            archiveArtifacts artifacts: 'target/allure-results/**', allowEmptyArchive: true
+            allure commandline: 'Allure3', includeProperties: false, jdk: '', results: [[path: 'target/allure-results']]
         }
     }
 }
