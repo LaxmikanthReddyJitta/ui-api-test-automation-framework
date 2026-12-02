@@ -40,7 +40,7 @@ public class EcommerceTest {
 			    }
 				
 				driver= new ChromeDriver(options);
-				wait= new WebDriverWait(driver,Duration.ofSeconds(10));
+				wait= new WebDriverWait(driver,Duration.ofSeconds(20));
 				
 				driver.get(baseUrl);
 		

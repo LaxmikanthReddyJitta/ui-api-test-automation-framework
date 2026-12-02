@@ -1,6 +1,6 @@
 ****👨🏻‍💻UI and API Test Automation Framework****
 
-🔁Automated UI and API tests with a CI pipeline that runs on every push and publishes a live Allure report.
+🔁 Automated UI and API tests that run in three ways: GitHub Actions, Jenkins and Docker.
 
 **📊Live test report:** https://laxmikanthreddyjitta.github.io/ui-api-test-automation-framework/
 
@@ -8,19 +8,21 @@ Just want to see results? Open the live report, no setup needed.
 
 **🛠️Tech stack:**
 
-Language:	Java 17
+Language       :	Java 17
 
-UI automation:	Selenium WebDriver
+UI automation  :	Selenium WebDriver
 
-API automation:	Rest Assured
+API automation :	Rest Assured
 
-Test runner:	TestNG
+Test runner    :	TestNG
 
-Build tool:	Maven (Surefire plugin)
+Build tool     :	Maven (Surefire plugin)
 
-Reporting:	Allure Report
+Reporting      :	Allure Report
 
-CI/CD:	GitHub Actions, GitHub Pages
+CI/CD          :	GitHub Actions, GitHub Pages, Jenkins
+
+Containers     :  Docker
 
 **☑️What is tested:**
 
@@ -45,9 +47,9 @@ Tests are grouped in the report by epic, feature and severity using Allure annot
 
 **🔗Project structure:**
 
-.github/workflows/tests.yml  :        CI pipeline (GitHub Actions)
+.github/workflows/tests.yml        : CI pipeline (GitHub Actions)
 
-src/test/java/com/ecommerce/qa/ui  :  UI tests (Selenium)
+src/test/java/com/ecommerce/qa/ui  : UI tests (Selenium)
 
 src/test/java/com/ecommerce/qa/api : API tests (Rest Assured)
 
@@ -55,7 +57,13 @@ testng.xml                         : Test suite configuration
 
 pom.xml                            : Dependencies and plugin setup
 
+Jenkinsfile                        : Jenkins pipeline
+
+Dockerfile                         : Container image for running the tests
+
 **How it works:**
+
+**GitHub Actions (public report):**
 
 --> A push to main starts the GitHub Actions workflow.
 
@@ -65,7 +73,15 @@ pom.xml                            : Dependencies and plugin setup
 
 --> The Allure report is built and published to GitHub Pages, even if some tests fail.
 
-**🎯Challenges solved**
+**Jenkins (local pipeline):**
+
+The 'Jenkinsfile' runs the same tests on a local Jenkins server. It checks GitHub for new commits, runs 'mvn clean test', and publishes the Allure report inside Jenkins.
+
+**Docker:**
+
+The 'Dockerfile' packages Java, Maven and Chrome with the project, so the full suite runs the same way on any machine with Docker. Chrome runs headless inside the container.
+
+**🎯Challenges solved:**
 
 ❖ Flaky UI clicks: ads on the demo site covered buttons, so clicks failed in some runs. Fixed by clicking through JavaScript.
 
@@ -73,7 +89,9 @@ pom.xml                            : Dependencies and plugin setup
 
 ❖ Rate-limited public API: the API has a daily limit, a reminder that test stability depends on the system under test as well as the test code.
 
-**🙎Author**
+❖ Flaky test across environments: one UI test failed once inside the container and passed on a rerun with no code change. Running the same suite in several environments helped expose it.
+
+**🙎Author:**
 
 Laxmikanth Reddy Jitta
 
