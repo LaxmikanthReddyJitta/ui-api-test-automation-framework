@@ -1,6 +1,10 @@
 ****👨🏻‍💻UI and API Test Automation Framework****
 
+<<<<<<< HEAD
 🔁 Automated UI and API tests that run in three ways: GitHub Actions, Jenkins and Docker.
+=======
+🔁 Automated UI and API tests with CI pipelines (GitHub Actions and Jenkins) that publish a live Allure report.
+>>>>>>> d3f0e514dead65a757aebf434c6cefe4290e24c9
 
 **📊Live test report:** https://laxmikanthreddyjitta.github.io/ui-api-test-automation-framework/
 
@@ -21,8 +25,11 @@ Build tool     :	Maven (Surefire plugin)
 Reporting      :	Allure Report
 
 CI/CD          :	GitHub Actions, GitHub Pages, Jenkins
+<<<<<<< HEAD
 
 Containers     :  Docker
+=======
+>>>>>>> d3f0e514dead65a757aebf434c6cefe4290e24c9
 
 **☑️What is tested:**
 
@@ -59,8 +66,11 @@ pom.xml                            : Dependencies and plugin setup
 
 Jenkinsfile                        : Jenkins pipeline
 
+<<<<<<< HEAD
 Dockerfile                         : Container image for running the tests
 
+=======
+>>>>>>> d3f0e514dead65a757aebf434c6cefe4290e24c9
 **How it works:**
 
 **GitHub Actions (public report):**
@@ -73,6 +83,7 @@ Dockerfile                         : Container image for running the tests
 
 --> The Allure report is built and published to GitHub Pages, even if some tests fail.
 
+<<<<<<< HEAD
 **Jenkins (local pipeline):**
 
 The 'Jenkinsfile' runs the same tests on a local Jenkins server. It checks GitHub for new commits, runs 'mvn clean test', and publishes the Allure report inside Jenkins.
@@ -82,6 +93,13 @@ The 'Jenkinsfile' runs the same tests on a local Jenkins server. It checks GitHu
 The 'Dockerfile' packages Java, Maven and Chrome with the project, so the full suite runs the same way on any machine with Docker. Chrome runs headless inside the container.
 
 **🎯Challenges solved:**
+=======
+**Jenkins (local pipeline)**
+
+The 'Jenkinsfile' runs the same tests on a local Jenkins server. It checks GitHub for new commits, runs 'mvn clean test', and publishes the Allure report inside Jenkins.
+
+**🎯Challenges solved**
+>>>>>>> d3f0e514dead65a757aebf434c6cefe4290e24c9
 
 ❖ Flaky UI clicks: ads on the demo site covered buttons, so clicks failed in some runs. Fixed by clicking through JavaScript.
 
